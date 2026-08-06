@@ -1,0 +1,7 @@
+# Dependencies for Databricks AI Bootcamp Assignment
+# Support Tickets App with Lakebase
+
+Flask==3.0.0
+psycopg2-binary==2.9.9
+sqlalchemy==2.0.23
+databricks-sdk>=0.20.0

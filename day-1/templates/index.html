@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Support Tickets - Databricks Bootcamp</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: #333;
+    }
+
+    .container {
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #2d3748;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hint {
+      color: #718096;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    .actions {
+      margin-bottom: 32px;
+      display: flex;
+      gap: 16px;
+    }
+
+    form {
+      margin-bottom: 32px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 14px;
+      color: #4a5568;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 16px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      background: #f7fafc;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    input[type="text"]:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #667eea;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    input[type="text"]::placeholder, textarea::placeholder {
+      color: #a0aec0;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    button {
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #48c6ef 0%, #6f86d6 100%);
+      box-shadow: 0 4px 12px rgba(72, 198, 239, 0.4);
+    }
+
+    .btn-secondary:hover {
+      box-shadow: 0 6px 20px rgba(72, 198, 239, 0.5);
+    }
+
+    .view-btn {
+      margin: 0;
+      padding: 6px 12px;
+      font-size: 13px;
+      background: linear-gradient(135deg, #48c6ef 0%, #6f86d6 100%);
+      box-shadow: 0 2px 8px rgba(72, 198, 239, 0.3);
+    }
+
+    .view-btn:hover {
+      box-shadow: 0 4px 12px rgba(72, 198, 239, 0.4);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .status-open {
+      background: #48c6ef;
+      color: white;
+    }
+
+    .status-in-progress {
+      background: #f6ad55;
+      color: white;
+    }
+
+    .status-closed {
+      background: #68d391;
+      color: white;
+    }
+
+    #result {
+      margin-top: 24px;
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #f6f9fc 0%, #f1f5f9 100%);
+      border-left: 4px solid #667eea;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #4a5568;
+      min-height: 20px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    table {
+      width: 100%;
+      margin-top: 40px;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    thead {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    th {
+      text-align: left;
+      padding: 16px;
+      font-size: 12px;
+      font-weight: 700;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    tbody tr {
+      background: white;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f7fafc;
+    }
+
+    tbody tr:hover {
+      background: #edf2f7;
+      transform: scale(1.01);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    td {
+      text-align: left;
+      padding: 16px;
+      color: #4a5568;
+      font-size: 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-content {
+      background: white;
+      margin: 5% auto;
+      padding: 0;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 800px;
+      max-height: 80vh;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px 30px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .close {
+      color: white;
+      font-size: 32px;
+      font-weight: bold;
+      cursor: pointer;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    .close:hover {
+      transform: scale(1.2);
+    }
+
+    .modal-body {
+      padding: 30px;
+      max-height: calc(80vh - 80px);
+      overflow-y: auto;
+    }
+
+    .ticket-detail {
+      margin-bottom: 24px;
+    }
+
+    .ticket-info {
+      background: #f7fafc;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+
+    .ticket-info-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .ticket-info-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .ticket-info-label {
+      font-weight: 600;
+      color: #4a5568;
+    }
+
+    .ticket-info-value {
+      color: #718096;
+    }
+
+    .messages-section {
+      margin-top: 32px;
+    }
+
+    .messages-section h3 {
+      font-size: 18px;
+      color: #2d3748;
+      margin-bottom: 16px;
+    }
+
+    .message {
+      background: #f7fafc;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border-left: 3px solid #667eea;
+    }
+
+    .message-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .message-author {
+      font-weight: 600;
+      color: #2d3748;
+    }
+
+    .message-date {
+      font-size: 12px;
+      color: #718096;
+    }
+
+    .message-text {
+      color: #4a5568;
+      line-height: 1.6;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #718096;
+      font-size: 16px;
+    }
+
+    .status-update {
+      display: flex;
+      gap: 16px;
+      align-items: flex-end;
+      margin-top: 24px;
+    }
+
+    .status-update select {
+      flex: 1;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 20px 16px;
+      }
+      
+      .container {
+        padding: 24px;
+      }
+      
+      h1 {
+        font-size: 24px;
+      }
+      
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      
+      table {
+        font-size: 12px;
+      }
+      
+      th, td {
+        padding: 12px 8px;
+      }
+      
+      .actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎫 Support Tickets</h1>
+    <p class="hint">Manage support tickets with Lakebase - Create tickets, view messages, and update status.</p>
+
+    <div class="actions">
+      <button onclick="openNewTicketForm()">➕ Create New Ticket</button>
+      <button class="btn-secondary" onclick="loadTickets()">🔄 Refresh Tickets</button>
+    </div>
+
+    <div id="result"></div>
+
+    <table id="tickets-table">
+      <thead>
+        <tr>
+          <th>Ticket ID</th>
+          <th>Title</th>
+          <th>Status</th>
+          <th>Created By</th>
+          <th>Created At</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="tickets-body"></tbody>
+    </table>
+  </div>
+
+  <!-- New Ticket Modal -->
+  <div id="newTicketModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Create New Ticket</h2>
+        <span class="close" onclick="closeNewTicketModal()">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form id="new-ticket-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ticket-id">Ticket ID</label>
+              <input type="text" id="ticket-id" name="ticket_id" placeholder="T001" required>
+            </div>
+            <div class="form-group">
+              <label for="ticket-status">Status</label>
+              <select id="ticket-status" name="status">
+                <option value="open">Open</option>
+                <option value="in-progress">In Progress</option>
+                <option value="closed">Closed</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="ticket-title">Title</label>
+            <input type="text" id="ticket-title" name="title" placeholder="Issue description" required>
+          </div>
+          <button type="submit">Create Ticket</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ticket Detail Modal -->
+  <div id="ticketDetailModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="detail-modal-title">Ticket Details</h2>
+        <span class="close" onclick="closeTicketDetailModal()">&times;</span>
+      </div>
+      <div class="modal-body" id="detail-modal-body">
+        <div class="loading">Loading ticket details...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const resultEl = document.getElementById("result");
+    const ticketsBody = document.getElementById("tickets-body");
+    const newTicketModal = document.getElementById("newTicketModal");
+    const ticketDetailModal = document.getElementById("ticketDetailModal");
+    const detailModalBody = document.getElementById("detail-modal-body");
+    const detailModalTitle = document.getElementById("detail-modal-title");
+    const newTicketForm = document.getElementById("new-ticket-form");
+
+    // Load all tickets
+    async function loadTickets() {
+      try {
+        const resp = await fetch("/tickets");
+        const data = await resp.json();
+        if (!resp.ok) {
+          resultEl.textContent = "Error loading tickets: " + (data.error || resp.statusText);
+          return;
+        }
+        ticketsBody.innerHTML = "";
+        if (data.length === 0) {
+          ticketsBody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #718096;">No tickets found. Create your first ticket!</td></tr>';
+          return;
+        }
+        data.forEach((ticket) => {
+          const tr = document.createElement("tr");
+          tr.onclick = () => viewTicketDetail(ticket.ticket_id);
+          const statusClass = `status-${ticket.status.replace('_', '-')}`;
+          const createdAt = ticket.created_at ? new Date(ticket.created_at).toLocaleString() : "-";
+          tr.innerHTML = `
+            <td><strong>${ticket.ticket_id}</strong></td>
+            <td>${ticket.title}</td>
+            <td><span class="status-badge ${statusClass}">${ticket.status}</span></td>
+            <td>${ticket.created_by || "-"}</td>
+            <td>${createdAt}</td>
+            <td><button class="view-btn" onclick="event.stopPropagation(); viewTicketDetail('${ticket.ticket_id}')">View</button></td>
+          `;
+          ticketsBody.appendChild(tr);
+        });
+        resultEl.textContent = `Loaded ${data.length} ticket(s)`;
+      } catch (err) {
+        resultEl.textContent = "Failed to load tickets: " + err;
+      }
+    }
+
+    // View ticket detail and messages
+    async function viewTicketDetail(ticketId) {
+      ticketDetailModal.style.display = "block";
+      detailModalTitle.textContent = `Ticket: ${ticketId}`;
+      detailModalBody.innerHTML = '<div class="loading">Loading ticket details...</div>';
+      
+      try {
+        // Fetch ticket details
+        const ticketResp = await fetch(`/tickets/${ticketId}`);
+        const ticket = await ticketResp.json();
+        
+        if (!ticketResp.ok) {
+          detailModalBody.innerHTML = `<div class="loading">Error: ${ticket.error || ticketResp.statusText}</div>`;
+          return;
+        }
+        
+        // Fetch messages
+        const messagesResp = await fetch(`/tickets/${ticketId}/messages`);
+        const messages = await messagesResp.json();
+        
+        // Build detail view
+        const statusClass = `status-${ticket.status.replace('_', '-')}`;
+        const createdAt = ticket.created_at ? new Date(ticket.created_at).toLocaleString() : "-";
+        
+        let html = `
+          <div class="ticket-info">
+            <div class="ticket-info-row">
+              <span class="ticket-info-label">Ticket ID:</span>
+              <span class="ticket-info-value"><strong>${ticket.ticket_id}</strong></span>
+            </div>
+            <div class="ticket-info-row">
+              <span class="ticket-info-label">Title:</span>
+              <span class="ticket-info-value">${ticket.title}</span>
+            </div>
+            <div class="ticket-info-row">
+              <span class="ticket-info-label">Status:</span>
+              <span class="ticket-info-value"><span class="status-badge ${statusClass}">${ticket.status}</span></span>
+            </div>
+            <div class="ticket-info-row">
+              <span class="ticket-info-label">Created By:</span>
+              <span class="ticket-info-value">${ticket.created_by || "-"}</span>
+            </div>
+            <div class="ticket-info-row">
+              <span class="ticket-info-label">Created At:</span>
+              <span class="ticket-info-value">${createdAt}</span>
+            </div>
+          </div>
+          
+          <div class="status-update">
+            <div style="flex: 1;">
+              <label for="new-status">Update Status</label>
+              <select id="new-status">
+                <option value="open" ${ticket.status === 'open' ? 'selected' : ''}>Open</option>
+                <option value="in-progress" ${ticket.status === 'in-progress' ? 'selected' : ''}>In Progress</option>
+                <option value="closed" ${ticket.status === 'closed' ? 'selected' : ''}>Closed</option>
+              </select>
+            </div>
+            <button onclick="updateTicketStatus('${ticket.ticket_id}')">Update Status</button>
+          </div>
+          
+          <div class="messages-section">
+            <h3>💬 Messages</h3>
+        `;
+        
+        if (messages.length === 0) {
+          html += '<p style="color: #718096; text-align: center;">No messages yet. Be the first to add one!</p>';
+        } else {
+          messages.forEach((msg) => {
+            const msgDate = msg.created_at ? new Date(msg.created_at).toLocaleString() : "-";
+            html += `
+              <div class="message">
+                <div class="message-header">
+                  <span class="message-author">${msg.author || "Unknown"}</span>
+                  <span class="message-date">${msgDate}</span>
+                </div>
+                <div class="message-text">${msg.message_text}</div>
+              </div>
+            `;
+          });
+        }
+        
+        html += `
+            <form id="add-message-form" onsubmit="addMessage(event, '${ticket.ticket_id}')">
+              <div class="form-group" style="margin-top: 24px;">
+                <label for="message-text">Add a Message</label>
+                <textarea id="message-text" name="message_text" placeholder="Type your message..." required></textarea>
+              </div>
+              <button type="submit">Send Message</button>
+            </form>
+          </div>
+        `;
+        
+        detailModalBody.innerHTML = html;
+      } catch (err) {
+        detailModalBody.innerHTML = `<div class="loading">Failed to load ticket details: ${err}</div>`;
+      }
+    }
+
+    // Update ticket status
+    async function updateTicketStatus(ticketId) {
+      const newStatus = document.getElementById("new-status").value;
+      
+      try {
+        const resp = await fetch(`/tickets/${ticketId}/status`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status: newStatus }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          alert("Error updating status: " + (data.error || resp.statusText));
+          return;
+        }
+        alert("Status updated successfully!");
+        closeTicketDetailModal();
+        loadTickets();
+      } catch (err) {
+        alert("Failed to update status: " + err);
+      }
+    }
+
+    // Add message to ticket
+    async function addMessage(event, ticketId) {
+      event.preventDefault();
+      const messageText = document.getElementById("message-text").value;
+      
+      try {
+        const resp = await fetch(`/tickets/${ticketId}/messages`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ 
+            message_text: messageText 
+          }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          alert("Error adding message: " + (data.error || resp.statusText));
+          return;
+        }
+        // Reload ticket detail to show new message
+        viewTicketDetail(ticketId);
+      } catch (err) {
+        alert("Failed to add message: " + err);
+      }
+    }
+
+    // Open new ticket form
+    function openNewTicketForm() {
+      newTicketModal.style.display = "block";
+    }
+
+    // Close new ticket modal
+    function closeNewTicketModal() {
+      newTicketModal.style.display = "none";
+      newTicketForm.reset();
+    }
+
+    // Close ticket detail modal
+    function closeTicketDetailModal() {
+      ticketDetailModal.style.display = "none";
+    }
+
+    // Handle clicks outside modal
+    window.onclick = function(event) {
+      if (event.target == newTicketModal) {
+        closeNewTicketModal();
+      }
+      if (event.target == ticketDetailModal) {
+        closeTicketDetailModal();
+      }
+    }
+
+    // Create new ticket
+    newTicketForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const ticketId = document.getElementById("ticket-id").value;
+      const title = document.getElementById("ticket-title").value;
+      const status = document.getElementById("ticket-status").value;
+      
+      resultEl.textContent = "Creating ticket...";
+
+      try {
+        const resp = await fetch("/tickets", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ 
+            ticket_id: ticketId, 
+            title: title, 
+            status: status 
+          }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          resultEl.textContent = "Error: " + (data.error || resp.statusText);
+          return;
+        }
+        resultEl.textContent = `Ticket ${data.ticket_id} created successfully!`;
+        closeNewTicketModal();
+        loadTickets();
+      } catch (err) {
+        resultEl.textContent = "Request failed: " + err;
+      }
+    });
+
+    // Load tickets on page load
+    loadTickets();
+  </script>
+</body>
+</html>

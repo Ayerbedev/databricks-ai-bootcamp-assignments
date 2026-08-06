@@ -1,0 +1,16 @@
+# Databricks App Configuration
+# Support Tickets App with Lakebase
+
+command:
+  - "python"
+  - "app.py"
+
+env:
+  - name: LAKEBASE_SECRET_SCOPE
+    value: "databricks-bootcamp-assignment"
+  - name: LAKEBASE_SECRET_KEY
+    value: "lakebase-url"
+  - name: FLASK_RUN_HOST
+    value: "0.0.0.0"
+  - name: FLASK_RUN_PORT
+    value: "8000"
